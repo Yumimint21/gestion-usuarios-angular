@@ -1,0 +1,35 @@
+<div class="container mt-4">
+  <h2>Ejemplos de Directivas Estructurales</h2>
+
+  <div class="card p-3 mb-3">
+    <h4>`*ngIf`</h4>
+    <p>Muestra u oculta elementos del DOM basándose en una condición.</p>
+    <button class="btn btn-primary" (click)="mostrarParrafo = !mostrarParrafo">Mostrar/Ocultar Párrafo</button>
+    <p *ngIf="mostrarParrafo" class="alert alert-info mt-2">¡Este párrafo se muestra con ngIf!</p>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h4>`*ngFor`</h4>
+    <p>Repite un elemento del DOM para cada ítem en una lista.</p>
+    <ul class="list-group">
+      <li *ngFor="let item of listaItems" class="list-group-item">{{ item }}</li>
+    </ul>
+  </div>
+
+  <div class="card p-3">
+    <h4>`*ngSwitch`</h4>
+    <p>Muestra un elemento entre varias opciones basándose en un valor.</p>
+    <select class="form-control mb-2" [(ngModel)]="opcionSeleccionada">
+      <option value="opcion1">Opción 1</option>
+      <option value="opcion2">Opción 2</option>
+      <option value="opcion3">Opción 3</option>
+    </select>
+
+    <div [ngSwitch]="opcionSeleccionada">
+      <div *ngSwitchCase="'opcion1'" class="alert alert-success">Seleccionaste la Opción 1.</div>
+      <div *ngSwitchCase="'opcion2'" class="alert alert-warning">Seleccionaste la Opción 2.</div>
+      <div *ngSwitchCase="'opcion3'" class="alert alert-danger">Seleccionaste la Opción 3.</div>
+      <div *ngSwitchDefault class="alert alert-secondary">Selecciona una opción.</div>
+    </div>
+  </div>
+</div>
